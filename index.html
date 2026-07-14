@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pt-br"> <meta charset="UTF-8">
+<head> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <title>Usados no Precinho</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --amarelo: #FFD600;
+      --preto: #0A0A0A;
+      --preto-card: #111111;
+      --cinza: #141414;
+      --texto: #EEEEEE;
+      --texto-muted: #888888;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--preto);
+      color: var(--texto);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,10,0.93);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #1e1e1e;
+      padding: 0 2rem;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo{
+  font-family:'Pacifico',cursive;
+  font-size:1.8rem;
+  letter-spacing:0;
+  color:#fff;
+}
+    .logo span { color: var(--amarelo); }
+
+    nav { display: flex; align-items: center; gap: 1rem; list-style: none; }
+
+    .nav-link {
+      color: var(--texto-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-link:hover { color: #fff; background: #1a1a1a; }
+
+    .nav-demolir {
+      color: var(--amarelo);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #332e00;
+      background: #1a1500;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .nav-demolir:hover { background: #252000; border-color: #554d00; }
+
+    .btn-wpp {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--amarelo);
+      color: var(--preto);
+      font-weight: 700;
+      font-size: 0.875rem;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .btn-wpp:hover { background: #FFE033; transform: translateY(-1px); }
+    .btn-wpp svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: calc(100vh - 68px);
+      display: flex;
+      align-items: center;
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      gap: 3rem;
+    }
+
+    .hero-text { flex: 1; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #111;
+      border: 1px solid #252525;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--texto-muted);
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+    .badge-dot {
+      width: 6px; height: 6px;
+      background: #22c55e;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 8vw, 6.5rem);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--amarelo);
+      display: block;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--texto-muted);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--amarelo);
+      color: var(--preto);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 28px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: #FFE033; transform: translateY(-2px); }
+    .btn-primary svg { width: 22px; height: 22px; }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      color: var(--texto-muted);
+      font-size: 0.95rem;
+      text-decoration: none;
+      padding: 14px 4px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-ghost:hover { color: #fff; border-bottom-color: #555; }
+
+    .hero-img {
+      flex: 0 0 auto;
+      width: clamp(240px, 33vw, 400px);
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+    .hero-img img {
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 0 50px rgba(255,214,0,0.12));
+    }
+
+    /* ── AVALIAÇÕES ── */
+    .avaliacoes-bar {
+      border-top: 1px solid #181818;
+      border-bottom: 1px solid #181818;
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+
+    .rating-block { display: flex; align-items: center; gap: 12px; }
+    .rating-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      color: var(--amarelo);
+      line-height: 1;
+    }
+    .stars { color: var(--amarelo); font-size: 1.1rem; letter-spacing: 2px; }
+    .rating-label { font-size: 0.8rem; color: var(--texto-muted); }
+
+    .reviews-list {
+      display: flex;
+      gap: 1.5rem;
+      flex: 1;
+      flex-wrap: wrap;
+    }
+
+    .review-chip {
+      background: #111;
+      border: 1px solid #1e1e1e;
+      border-radius: 100px;
+      padding: 8px 16px;
+      font-size: 0.8rem;
+      color: var(--texto-muted);
+      font-style: italic;
+    }
+    .review-chip::before { content: '"'; color: var(--amarelo); margin-right: 2px; }
+    .review-chip::after  { content: '"'; color: var(--amarelo); margin-left: 2px; }
+
+    /* ── PRODUTOS ── */
+    .produtos {
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--amarelo);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      letter-spacing: 0.03em;
+      margin-bottom: 3rem;
+      color: #fff;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--preto-card);
+      border: 1px solid #1e1e1e;
+      border-radius: 16px;
+      padding: 1.75rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover { border-color: #333; transform: translateY(-3px); }
+
+    .card-icon {
+      width: 48px; height: 48px;
+      background: #191500;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+    .card-icon svg { width: 26px; height: 26px; color: var(--amarelo); }
+    .card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.45rem; color: #fff; }
+    .card p { font-size: 0.875rem; color: var(--texto-muted); line-height: 1.6; }
+
+    /* ── VAI DEMOLIR ── */
+    .demolir {
+      background: var(--cinza);
+      border-top: 1px solid #1e1e1e;
+      border-bottom: 1px solid #1e1e1e;
+      padding: 5rem 2rem;
+    }
+
+    .demolir-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .demolir-text { flex: 1; }
+
+    .demolir-steps {
+      flex: 0 0 auto;
+      width: clamp(260px, 36vw, 400px);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .step {
+      background: #0a0a0a;
+      border: 1px solid #1e1e1e;
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .step-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      color: var(--amarelo);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 28px;
+    }
+
+    .step h4 { font-size: 0.95rem; font-weight: 600; color: #fff; margin-bottom: 0.2rem; }
+    .step p  { font-size: 0.82rem; color: var(--texto-muted); line-height: 1.5; }
+
+    /* ── INFOS ── */
+    .infos {
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .info-card {
+      background: var(--preto-card);
+      border: 1px solid #1e1e1e;
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+    .info-card .info-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amarelo);
+      margin-bottom: 0.5rem;
+    }
+    .info-card .info-val { font-size: 0.95rem; color: #ddd; line-height: 1.6; }
+
+    /* ── CTA FINAL ── */
+    .cta-final {
+      padding: 6rem 2rem;
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .cta-final h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      letter-spacing: 0.03em;
+      margin-bottom: 1rem;
+      color: #fff;
+    }
+    .cta-final h2 span { color: var(--amarelo); }
+    .cta-final p { color: var(--texto-muted); font-size: 1rem; margin-bottom: 2.5rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid #181818;
+      padding: 2rem;
+      text-align: center;
+      color: #444;
+      font-size: 0.8rem;
+    }
+    footer a { color: #555; text-decoration: none; }
+    footer a:hover { color: var(--amarelo); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      header { padding: 0 1.25rem; gap: 0.75rem; }
+      .nav-link { display: none; }
+
+      .hero {
+        flex-direction: column;
+        padding: 3rem 1.25rem;
+        min-height: auto;
+        text-align: center;
+        gap: 2rem;
+      }
+      .hero p { margin: 0 auto 2rem; }
+      .hero-ctas { justify-content: center; }
+      .hero-img { width: 200px; }
+
+      .avaliacoes-bar { gap: 1.25rem; padding: 1.25rem; }
+      .reviews-list { display: none; }
+
+      .produtos { padding: 3.5rem 1.25rem; }
+
+      .demolir-inner { flex-direction: column; gap: 2.5rem; }
+      .demolir-steps { width: 100%; }
+
+      .infos { padding: 3rem 1.25rem; }
+      .cta-final { padding: 4rem 1.25rem; }
+    }
+
+    /* ── WPP SVG inline ── */
+    .ico-wpp { display:inline-block; vertical-align:middle; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">Usados no <span>Precinho</span></a>
+  <nav>
+    <a href="#produtos" class="nav-link">Nossos Produtos</a>
+    <a href="#demolir" class="nav-demolir">🔨 Vai demolir?</a>
+    <a href="https://wa.me/5513996576130?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais!" class="btn-wpp" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.554 4.122 1.523 5.853L.057 23.57a.75.75 0 00.921.921l5.717-1.466A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.726 9.726 0 01-5.07-1.42l-.363-.216-3.767.967.983-3.662-.236-.376A9.718 9.718 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+      Fale Conosco
+    </a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="badge"><span class="badge-dot"></span> Aberto agora · Fecha às 17h</div>
+    <h1>Aqui seu dinheiro<em>vale mais.</em></h1>
+    <p>Portões, grades, janelas e portas usadas com qualidade garantida. Preços honestos, atendimento direto — sem enrolação.</p>
+    <div class="hero-ctas">
+      <a href="https://wa.me/5513996576130?text=Ol%C3%A1%2C%20gostaria%20de%20ver%20o%20que%20voc%C3%AAs%20t%C3%AAm%20dispon%C3%ADvel!" class="btn-primary" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.554 4.122 1.523 5.853L.057 23.57a.75.75 0 00.921.921l5.717-1.466A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.726 9.726 0 01-5.07-1.42l-.363-.216-3.767.967.983-3.662-.236-.376A9.718 9.718 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+        Chamar no WhatsApp
+      </a>
+      <a href="#produtos" class="btn-ghost">Ver produtos ↓</a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="mascote-removebg-preview.png"Mascote Usados no Precinho">
+  </div>
+</section>
+
+<!-- AVALIAÇÕES -->
+<div class="avaliacoes-bar">
+  <div class="rating-block">
+    <div class="rating-num">4,4</div>
+    <div>
+      <div class="stars">★★★★☆</div>
+      <div class="rating-label"> Avaliação do Google</div>
+    </div>
+  </div>
+  <div class="reviews-list">
+    <span class="review-chip">Bom atendimento, diversidade de produtos</span>
+    <span class="review-chip">Preço bom e faz entrega</span>
+    <span class="review-chip">Usados tudo no precinho, RECOMENDO!!</span>
+  </div>
+</div>
+
+<!-- PRODUTOS -->
+<section class="produtos" id="produtos">
+  <p class="section-label">O que vendemos</p>
+  <h2 class="section-title">Nossos Produtos</h2>
+  <div class="cards-grid">
+
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="9" height="18" rx="1"/><rect x="13" y="3" width="9" height="18" rx="1"/><circle cx="11.5" cy="12" r="0.8" fill="currentColor"/></svg>
+      </div>
+      <h3>Portões</h3>
+      <p>De entrada e de garagem, em diversas medidas. Para residências e comércios.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="3" x2="4" y2="21"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="14" y1="3" x2="14" y2="21"/><line x1="19" y1="3" x2="19" y2="21"/><line x1="2" y1="7" x2="22" y2="7"/><line x1="2" y1="17" x2="22" y2="17"/></svg>
+      </div>
+      <h3>Grades</h3>
+      <p>De segurança e decorativas para janelas, portas e áreas externas. Peças reforçadas.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="1"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+      </div>
+      <h3>Janelas</h3>
+      <p>De alumínio e ferro, com e sem vidro. Consulte as medidas disponíveis pelo WhatsApp.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="2" width="18" height="20" rx="1"/><line x1="3" y1="12" x2="21" y2="12"/><circle cx="19" cy="7" r="1" fill="currentColor"/><circle cx="19" cy="17" r="1" fill="currentColor"/></svg>
+      </div>
+      <h3>Portas</h3>
+      <p>De entrada e internas. Vários modelos para reformar gastando bem menos.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- VAI DEMOLIR -->
+<section class="demolir" id="demolir">
+  <div class="demolir-inner">
+    <div class="demolir-text">
+      <p class="section-label">Compra de materiais</p>
+      <h2 class="section-title">Vai demolir?<br>A gente compra!</h2>
+      <p style="color:var(--texto-muted); font-size:1rem; line-height:1.8; max-width:460px; margin-bottom:2rem;">
+        Está reformando ou demolindo? Não joga fora — a gente compra portões, grades, janelas e portas usadas em bom estado. Você ganha um dinheiro extra e ainda colabora com o reaproveitamento de materiais.
+      </p>
+      <a href="https://wa.me/5513996576130?text=Ol%C3%A1%2C%20tenho%20material%20de%20demoli%C3%A7%C3%A3o%20para%20vender.%20Pode%20me%20ajudar%3F" class="btn-primary" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.554 4.122 1.523 5.853L.057 23.57a.75.75 0 00.921.921l5.717-1.466A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.726 9.726 0 01-5.07-1.42l-.363-.216-3.767.967.983-3.662-.236-.376A9.718 9.718 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+        Quero vender meu material
+      </a>
+    </div>
+    <div class="demolir-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h4>Me manda uma foto</h4>
+          <p>Tire uma foto do material e faz uma proposta de valor, manda pelo WhatsApp. Rápido e sem complicação.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h4>A gente avalia</h4>
+          <p>Analisamos o estado do material e confirmamos o valor.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h4>Negócio fechado</h4>
+          <p>Aceitou? Combinamos a retirada e você recebe na hora.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFOS -->
+<div class="infos">
+  <div class="info-card">
+    <div class="info-label">Endereço</div>
+    <div class="info-val">Av. Marginal, 187 — Savoy<br>Itanhaém · SP · 11740-000</div>
+  </div>
+  <div class="info-card">
+    <div class="info-label">Horário</div>
+    <div class="info-val">Segunda a sábado<br>Abre às 8h · Fecha às 17h</div>
+  </div>
+  <div class="info-card">
+    <div class="info-label">Telefone / WhatsApp</div>
+    <div class="info-val"><a href="https://wa.me/5513996576130" style="color:var(--amarelo);text-decoration:none;">(13) 99657-6130</a></div>
+  </div>
+  <div class="info-card">
+    <div class="info-label">Avaliação Google</div>
+   <div class="info-val" style="color:var(--amarelo);">★★★★☆ 4,4</div>
+  </div>
+</div>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <h2>Pronto pra economizar<br><span>de verdade?</span></h2>
+  <p>Manda uma mensagem — a gente responde rápido e te ajuda a encontrar o que precisa.</p>
+  <a href="https://wa.me/5513996576130?text=Ol%C3%A1%2C%20gostaria%20de%20ver%20o%20que%20voc%C3%AAs%20t%C3%AAm%20dispon%C3%ADvel!" class="btn-primary" style="font-size:1.05rem;padding:15px 32px;" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" style="width:22px;height:22px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.554 4.122 1.523 5.853L.057 23.57a.75.75 0 00.921.921l5.717-1.466A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.726 9.726 0 01-5.07-1.42l-.363-.216-3.767.967.983-3.662-.236-.376A9.718 9.718 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+    Chamar no WhatsApp
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <strong style="color:#555;">Usados no Precinho</strong> &nbsp;·&nbsp; Av. Marginal, 187 – Savoy, Itanhaém/SP &nbsp;·&nbsp; <a href="https://wa.me/5513996576130">(13) 99657-6130</a></p>
+</footer>
+
+</body>
+</html>
